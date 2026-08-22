@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-08-21-hermes-grok-build-llm-overlay.md
+2026-08-21-hermes-grok-build-llm-overlay.md: fc9ff8408e87386033b60eb8bde450735b056722
+2026-08-21-hermes-grok-build-llm-overlay.zh.md: 703a9d24afac2c189991abba7881c25c55b2064b

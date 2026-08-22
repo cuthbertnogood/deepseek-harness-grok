@@ -1,0 +1,27 @@
+# Optional --patch overlay: mount Grok Build as an ACP subagent on a product
+# profile (headless/web/…). Requires `grok` on PATH and `XAI_API_KEY` in the
+# process environment (root `.env` is fine — the launcher loads it). The host
+# binary is not pinned in this workspace.
+#
+#   export XAI_API_KEY=xai-…
+#   export DEEPSEEK_API_KEY=sk-…   # parent harness model
+#   pnpm dsh --profile headless --patch examples/headless-agent/product-subagent-grok.cordis.yml \
+#     "Use subagent_grok to summarize this repo's README in one sentence."
+- insert:
+    - id: subagent-acp-grok
+      name: '@deepseek-ai/dsh-subagent-acp'
+      config:
+        providerName: grok
+        command: grok
+        args: ['--no-auto-update', 'agent', '--always-approve', 'stdio']
+        permission: allow
+        authMethod: xai.api_key
+        env:
+          XAI_API_KEY: !!js process.env.XAI_API_KEY
+    - id: tool-subagent-grok
+      name: '@deepseek-ai/dsh-tool-subagent'
+      config:
+        provider: grok
+        toolName: subagent_grok
+        backgroundMode: one-shot
+        maxDepth: provider-managed

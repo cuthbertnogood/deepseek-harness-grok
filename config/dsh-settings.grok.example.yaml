@@ -1,0 +1,9 @@
+# Copy to ~/.dsh/settings.yaml after the first dsh run (or merge into an existing file).
+# Prefer SuperGrok OAuth via the Web Models page; XAI_API_KEY in .env remains an ambient fallback.
+# See docs/setup-grok.md.
+agent-default-model:
+  provider: xai
+  model: grok-build-0.1
+llm-pi-ai:
+  providers:
+    xai: {}

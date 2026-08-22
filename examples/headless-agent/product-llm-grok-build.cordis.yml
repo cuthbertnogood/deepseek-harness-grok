@@ -1,0 +1,25 @@
+# Optional --patch overlay: run the harness agent loop on xAI's grok-build-0.1
+# the same way Hermes does — SuperGrok / X Premium+ OAuth against api.x.ai, not
+# a localhost Grok Build server and not the `grok` CLI agent (see
+# product-subagent-grok).
+#
+# Auth (Hermes-equivalent):
+#   1. Preferred — store an xAI OAuth grant under llm-pi-ai/xai in
+#      $DSH_HOME/.credentials.yaml (Web Models → Sign in with SuperGrok, or the
+#      same OIDC client as `grok login` / pi-ai's xai flow).
+#   2. Fallback — export a real XAI_API_KEY (ASCII only; not the doc placeholder).
+#
+#   pnpm dsh --profile headless --patch examples/headless-agent/product-llm-grok-build.cordis.yml \
+#     "Reply with exactly: ok"
+#
+# No apiKeyEnv: the catalog route keeps pi-ai's native oauth + XAI_API_KEY
+# ambient discovery, matching Hermes' xai-oauth-first posture.
+- id: agent-default-model
+  config:
+    provider: xai
+    model: grok-build-0.1
+
+- id: llm-pi-ai
+  config:
+    providers:
+      xai: {}
