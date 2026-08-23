@@ -1,49 +1,46 @@
 # DeepSeek Harness
 
-English | [中文](README.zh.md)
+Русский | [English](README.en.md) | [中文](README.zh.md)
 
-DeepSeek Harness (`dsh`) is an open-source agent harness developed by [DeepSeek AI](https://deepseek.com).
+DeepSeek Harness (`dsh`) — открытый agent harness от [DeepSeek AI](https://deepseek.com).
 
-It uses an architecture where **everything is a plugin**, and is powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://github.com/cordiverse/paper).
+Архитектура: **всё является плагином**. Движок — [Cordis](https://github.com/cordiverse/cordis); идея описана в [_A Programming Paradigm for Spatiotemporal Composability_](https://github.com/cordiverse/paper).
 
 ## Developer preview
 
-DeepSeek Harness is currently in _developer preview_ and is iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
+DeepSeek Harness сейчас в режиме _developer preview_ и быстро меняется. **БУДУТ НЕСОВМЕСТИМЫЕ ИЗМЕНЕНИЯ.**
 
-## This repository: xAI / Grok
+## Этот репозиторий: xAI / Grok
 
-This public tree ([cuthbertnogood/deepseek-harness-grok](https://github.com/cuthbertnogood/deepseek-harness-grok)) ships DeepSeek Harness with xAI Grok overlays and setup templates. Auth walkthrough: [docs/setup-grok.md](docs/setup-grok.md).
+Публичное дерево ([cuthbertnogood/deepseek-harness-grok](https://github.com/cuthbertnogood/deepseek-harness-grok)) — DeepSeek Harness с оверлеями xAI Grok и шаблонами настройки. Подробная инструкция: [docs/setup-grok.md](docs/setup-grok.md).
 
 ```sh
 git clone https://github.com/cuthbertnogood/deepseek-harness-grok.git
 cd deepseek-harness-grok
 cp .env.example .env
-# Set DEEPSEEK_API_KEY and/or XAI_API_KEY in .env — do not commit real keys
+# Заполните DEEPSEEK_API_KEY и/или XAI_API_KEY в .env — не коммитьте реальные ключи
 pnpm install
 pnpm run build
-# Optional: cp config/dsh-settings.grok.example.yaml ~/.dsh/settings.yaml
+# Опционально: cp config/dsh-settings.grok.example.yaml ~/.dsh/settings.yaml
 pnpm dsh --profile headless --patch examples/headless-agent/product-llm-grok-build.cordis.yml \
   "Reply with exactly: ok"
 ```
 
-`.env` and `$DSH_HOME/.credentials.yaml` stay local and are not published.
+`.env` и `$DSH_HOME/.credentials.yaml` остаются локально и в репозиторий не публикуются.
 
+## Запуск
 
-## Run
+### Через `npm`
 
-### Run from `npm`
-
-Install `Node.js`, then run:
+Установите `Node.js`, затем:
 
 ```sh
 npx @deepseek-ai/dsh web
 ```
 
-The command starts the Web UI at `http://127.0.0.1:3080` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See [Web UI guide](docs/user/guide/index.md).
+По умолчанию поднимается Web UI на `http://127.0.0.1:3080`; при локальном запуске открывается браузер. При SSH печатается только URL хоста — локальный forwarded-адрес принадлежит SSH-клиенту или редактору. `--no-open` запускает сервер без браузера. См. [руководство Web UI](docs/user/guide/index.md).
 
-### Run from source
-
-To run from a repository checkout:
+### Из исходников
 
 ```sh
 git clone https://github.com/cuthbertnogood/deepseek-harness-grok.git
@@ -53,26 +50,26 @@ pnpm run build
 pnpm dsh web
 ```
 
-`pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding. For upstream DeepSeek Harness without the Grok publish layout, clone [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) instead.
+`pnpm run build` готовит артефакты. `pnpm dsh web` использует их без пересборки. Upstream без Grok-раскладки: [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness).
 
-## Community and support
+## Сообщество и поддержка
 
-- Feel free to submit feedback or bug reports through [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).
-- Add the [`dsh-plugin`](https://github.com/topics/dsh-plugin) topic to your plugin repository for discoverability.
-- Join <a href="https://discord.gg/Ycq5dCaS4">DeepSeek Harness Discord community</a>.
+- Обратная связь и баги: [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).
+- Для плагинов добавьте топик [`dsh-plugin`](https://github.com/topics/dsh-plugin).
+- <a href="https://discord.gg/Ycq5dCaS4">Discord DeepSeek Harness</a>.
 
-## Contributing
+## Участие
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+См. [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Development
+## Разработка
 
-Start with the [development guide](docs/development.md) and [architecture documentation](docs/architecture.md).
+Начните с [руководства по разработке](docs/development.md) и [архитектуры](docs/architecture.md).
 
-For agents, follow [AGENTS.md](AGENTS.md).
+Для агентов: [AGENTS.md](AGENTS.md).
 
-## License
+## Лицензия
 
 [MIT](LICENSE)
 
-Third-party dependencies and their licenses are disclosed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Сторонние зависимости и лицензии: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

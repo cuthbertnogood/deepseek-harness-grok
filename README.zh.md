@@ -1,6 +1,6 @@
 # DeepSeek Harness
 
-[English](README.md) | 中文
+[Русский](README.md) | [English](README.en.md) | 中文
 
 DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的开源 agent harness（智能体框架）。
 
@@ -56,7 +56,7 @@ pnpm run build
 pnpm dsh web
 ```
 
-`pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。 若需要不含本 Grok 发布布局的上游 DeepSeek Harness，请改为克隆 [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)。
+`pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。若需要不含本 Grok 发布布局的上游 DeepSeek Harness，请改为克隆 [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)。
 
 ## 社区与支持
 

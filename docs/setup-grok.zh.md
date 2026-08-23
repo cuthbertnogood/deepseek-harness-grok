@@ -1,6 +1,6 @@
 # 配置 xAI / Grok
 
-[English](setup-grok.md) | 中文
+[Русский](setup-grok.md) | [English](setup-grok.en.md) | 中文
 
 本教程将 DeepSeek Harness 接到 xAI，用于父模型推理（`grok-build-0.1`），并可选用主机上的 `grok` CLI 作为 ACP 子 agent。覆盖层约定见 [examples/headless-agent/README.zh.md](../examples/headless-agent/README.zh.md)。
 
