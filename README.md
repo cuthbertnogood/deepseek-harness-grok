@@ -10,6 +10,25 @@ It uses an architecture where **everything is a plugin**, and is powered by [Cor
 
 DeepSeek Harness is currently in _developer preview_ and is iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
 
+## This repository: xAI / Grok
+
+This public tree ([cuthbertnogood/deepseek-harness-grok](https://github.com/cuthbertnogood/deepseek-harness-grok)) ships DeepSeek Harness with xAI Grok overlays and setup templates. Auth walkthrough: [docs/setup-grok.md](docs/setup-grok.md).
+
+```sh
+git clone https://github.com/cuthbertnogood/deepseek-harness-grok.git
+cd deepseek-harness-grok
+cp .env.example .env
+# Set DEEPSEEK_API_KEY and/or XAI_API_KEY in .env — do not commit real keys
+pnpm install
+pnpm run build
+# Optional: cp config/dsh-settings.grok.example.yaml ~/.dsh/settings.yaml
+pnpm dsh --profile headless --patch examples/headless-agent/product-llm-grok-build.cordis.yml \
+  "Reply with exactly: ok"
+```
+
+`.env` and `$DSH_HOME/.credentials.yaml` stay local and are not published.
+
+
 ## Run
 
 ### Run from `npm`
@@ -27,14 +46,14 @@ The command starts the Web UI at `http://127.0.0.1:3080` by default and opens it
 To run from a repository checkout:
 
 ```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
+git clone https://github.com/cuthbertnogood/deepseek-harness-grok.git
+cd deepseek-harness-grok
 pnpm install
 pnpm run build
 pnpm dsh web
 ```
 
-`pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding.
+`pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding. For upstream DeepSeek Harness without the Grok publish layout, clone [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) instead.
 
 ## Community and support
 

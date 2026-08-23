@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/setup-grok.md
-setup-grok.md: 1a44838d7b3be10e81bcbc2a24e7f5dd4b2f1b3a
-setup-grok.zh.md: 3fc3994f2ddf5ced3905ba5629ffbb177a231f70
+setup-grok.md: 7b815ebf7f568c2b3b9789057425e9f167246747
+setup-grok.zh.md: 2f3d73dba46a117b87458a36f2608058d6ccb269

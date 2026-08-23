@@ -4,6 +4,34 @@ English | [中文](setup-grok.zh.md)
 
 This tutorial wires DeepSeek Harness to xAI for parent-model inference (`grok-build-0.1`) and, optionally, the host `grok` CLI as an ACP subagent. Overlay contracts live in [examples/headless-agent/README.md](../examples/headless-agent/README.md).
 
+## Clone this repository
+
+This tree is published as [cuthbertnogood/deepseek-harness-grok](https://github.com/cuthbertnogood/deepseek-harness-grok) (`main`). It includes the Grok overlays and setup templates below. Secrets stay on the machine: do not commit `.env` or `$DSH_HOME/.credentials.yaml`.
+
+```sh
+git clone https://github.com/cuthbertnogood/deepseek-harness-grok.git
+cd deepseek-harness-grok
+cp .env.example .env
+# Edit .env: set DEEPSEEK_API_KEY and/or XAI_API_KEY
+pnpm install
+pnpm run build
+```
+
+Optional default model (after `$DSH_HOME` exists, usually `~/.dsh`):
+
+```sh
+cp config/dsh-settings.grok.example.yaml ~/.dsh/settings.yaml
+```
+
+Smoke the parent model on `api.x.ai` (not a localhost Grok server):
+
+```sh
+pnpm dsh --profile headless --patch examples/headless-agent/product-llm-grok-build.cordis.yml \
+  "Reply with exactly: ok"
+```
+
+Full auth options and the ACP subagent path follow below.
+
 ## Prerequisites
 
 - Node.js as required by the repository engines field, and `pnpm`
@@ -56,3 +84,9 @@ pnpm dsh --profile headless --patch examples/headless-agent/product-subagent-gro
 ```
 
 You may pass both `--patch` overlays in one command when you want the xAI parent model and the `grok` CLI child together.
+
+## What this repository ships
+
+- Overlays: [`product-llm-grok-build.cordis.yml`](../examples/headless-agent/product-llm-grok-build.cordis.yml), [`product-subagent-grok.cordis.yml`](../examples/headless-agent/product-subagent-grok.cordis.yml)
+- Templates: [`.env.example`](../.env.example), [`config/dsh-settings.grok.example.yaml`](../config/dsh-settings.grok.example.yaml)
+- Local remotes in a developer checkout may still point at `origin` (upstream) and `fork`; the published GitHub repo for this Grok tree is `cuthbertnogood/deepseek-harness-grok`

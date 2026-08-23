@@ -10,6 +10,24 @@ DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的�
 
 DeepSeek Harness 目前处于 _开发者预览_ 阶段，正在快速迭代。**未来将出现破坏兼容性的变更。**
 
+## 本仓库：xAI / Grok
+
+本公开树（[cuthbertnogood/deepseek-harness-grok](https://github.com/cuthbertnogood/deepseek-harness-grok)）在 DeepSeek Harness 之上附带 xAI Grok 覆盖层与配置模板。认证说明见 [docs/setup-grok.zh.md](docs/setup-grok.zh.md)。
+
+```sh
+git clone https://github.com/cuthbertnogood/deepseek-harness-grok.git
+cd deepseek-harness-grok
+cp .env.example .env
+# Set DEEPSEEK_API_KEY and/or XAI_API_KEY in .env — do not commit real keys
+pnpm install
+pnpm run build
+# Optional: cp config/dsh-settings.grok.example.yaml ~/.dsh/settings.yaml
+pnpm dsh --profile headless --patch examples/headless-agent/product-llm-grok-build.cordis.yml \
+  "Reply with exactly: ok"
+```
+
+`.env` 与 `$DSH_HOME/.credentials.yaml` 仅留在本机，不会发布到仓库。
+
 <a id="run"></a>
 
 ## 运行
@@ -31,14 +49,14 @@ npx @deepseek-ai/dsh web
 如需从仓库源码运行：
 
 ```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
+git clone https://github.com/cuthbertnogood/deepseek-harness-grok.git
+cd deepseek-harness-grok
 pnpm install
 pnpm run build
 pnpm dsh web
 ```
 
-`pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。
+`pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。 若需要不含本 Grok 发布布局的上游 DeepSeek Harness，请改为克隆 [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)。
 
 ## 社区与支持
 

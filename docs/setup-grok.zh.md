@@ -4,6 +4,34 @@
 
 本教程将 DeepSeek Harness 接到 xAI，用于父模型推理（`grok-build-0.1`），并可选用主机上的 `grok` CLI 作为 ACP 子 agent。覆盖层约定见 [examples/headless-agent/README.zh.md](../examples/headless-agent/README.zh.md)。
 
+## 克隆本仓库
+
+本树发布为 [cuthbertnogood/deepseek-harness-grok](https://github.com/cuthbertnogood/deepseek-harness-grok)（`main`），包含下方的 Grok 覆盖层与配置模板。密钥留在本机：不要提交 `.env` 或 `$DSH_HOME/.credentials.yaml`。
+
+```sh
+git clone https://github.com/cuthbertnogood/deepseek-harness-grok.git
+cd deepseek-harness-grok
+cp .env.example .env
+# Edit .env: set DEEPSEEK_API_KEY and/or XAI_API_KEY
+pnpm install
+pnpm run build
+```
+
+可选默认模型（需已存在 `$DSH_HOME`，通常为 `~/.dsh`）：
+
+```sh
+cp config/dsh-settings.grok.example.yaml ~/.dsh/settings.yaml
+```
+
+对 `api.x.ai` 上的父模型做冒烟测试（不是本机 localhost 上的 Grok 服务）：
+
+```sh
+pnpm dsh --profile headless --patch examples/headless-agent/product-llm-grok-build.cordis.yml \
+  "Reply with exactly: ok"
+```
+
+完整认证选项与 ACP 子 agent 路径见下文。
+
 ## 前置条件
 
 - 满足仓库 `engines` 要求的 Node.js，以及 `pnpm`
@@ -56,3 +84,9 @@ pnpm dsh --profile headless --patch examples/headless-agent/product-subagent-gro
 ```
 
 若同时需要 xAI 父模型与 `grok` CLI 子进程，可在同一条命令中传入两个 `--patch` 覆盖层。
+
+## 本仓库包含的内容
+
+- 覆盖层：[`product-llm-grok-build.cordis.yml`](../examples/headless-agent/product-llm-grok-build.cordis.yml)、[`product-subagent-grok.cordis.yml`](../examples/headless-agent/product-subagent-grok.cordis.yml)
+- 模板：[`.env.example`](../.env.example)、[`config/dsh-settings.grok.example.yaml`](../config/dsh-settings.grok.example.yaml)
+- 开发者检出中的 remote 仍可能指向 `origin`（上游）与 `fork`；本 Grok 树的已发布 GitHub 仓库为 `cuthbertnogood/deepseek-harness-grok`
