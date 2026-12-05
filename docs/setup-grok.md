@@ -2,6 +2,8 @@
 
 Русский | [English](setup-grok.en.md) | [中文](setup-grok.zh.md)
 
+> Обновлено 2026-12-06 — пакет интеграции Grok для этого дерева: parent-модель на `api.x.ai`, опционально ACP-субагент через CLI `grok`.
+
 Эта инструкция подключает DeepSeek Harness к xAI для родительской модели (`grok-build-0.1`) и, опционально, к CLI `grok` на хосте как ACP-субагенту. Контракты оверлеев: [examples/headless-agent/README.md](../examples/headless-agent/README.md).
 
 ## Клонирование репозитория

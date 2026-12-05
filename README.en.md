@@ -10,9 +10,19 @@ It uses an architecture where **everything is a plugin**, and is powered by [Cor
 
 DeepSeek Harness is currently in _developer preview_ and is iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
 
-## This repository: xAI / Grok
+## This repository: xAI / Grok integration pack
 
-This public tree ([cuthbertnogood/deepseek-harness-grok](https://github.com/cuthbertnogood/deepseek-harness-grok)) ships DeepSeek Harness with xAI Grok overlays and setup templates. Auth walkthrough: [docs/setup-grok.en.md](docs/setup-grok.en.md).
+This public tree ([cuthbertnogood/deepseek-harness-grok](https://github.com/cuthbertnogood/deepseek-harness-grok)) is **DeepSeek Harness plus an xAI / Grok overlay layer** — not a rebrand of upstream. For stock DeepSeek Harness without Grok packaging, use [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness).
+
+### What this tree adds for Grok
+
+| Piece | Purpose |
+| --- | --- |
+| [`docs/setup-grok.en.md`](docs/setup-grok.en.md) | Auth walkthrough (`XAI_API_KEY`, SuperGrok OAuth, `grok` CLI ACP) |
+| [`examples/headless-agent/product-llm-grok-build.cordis.yml`](examples/headless-agent/product-llm-grok-build.cordis.yml) | Parent LLM overlay on `api.x.ai` / Grok Build |
+| [`examples/headless-agent/product-subagent-grok.cordis.yml`](examples/headless-agent/product-subagent-grok.cordis.yml) | Host `grok` CLI as ACP subagent |
+| [`config/dsh-settings.grok.example.yaml`](config/dsh-settings.grok.example.yaml) | Example default model settings |
+| [`.env.example`](.env.example) | Template for `XAI_API_KEY` / `DEEPSEEK_API_KEY` |
 
 ```sh
 git clone https://github.com/cuthbertnogood/deepseek-harness-grok.git

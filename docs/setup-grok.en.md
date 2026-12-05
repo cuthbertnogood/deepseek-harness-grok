@@ -2,6 +2,8 @@
 
 [Русский](setup-grok.md) | English | [中文](setup-grok.zh.md)
 
+> Updated 2026-12-06 — still the Grok integration pack for this tree: parent model on `api.x.ai`, optional host `grok` ACP subagent.
+
 This tutorial wires DeepSeek Harness to xAI for parent-model inference (`grok-build-0.1`) and, optionally, the host `grok` CLI as an ACP subagent. Overlay contracts live in [examples/headless-agent/README.md](../examples/headless-agent/README.md).
 
 ## Clone this repository
