@@ -12,7 +12,7 @@ DeepSeek Harness сейчас в режиме _developer preview_ и быстр�
 
 ## Этот репозиторий: пакет интеграции xAI / Grok
 
-Публичное дерево ([cuthbertnogood/deepseek-harness-grok](https://github.com/cuthbertnogood/deepseek-harness-grok)) — **DeepSeek Harness плюс слой оверлеев xAI / Grok**, а не ребренд upstream. Без Grok-упаковки берите [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness).
+Публичное дерево ([cuthbertnogood/deepseek-harness-grok](https://github.com/cuthbertnogood/deepseek-harness-grok)) — **DeepSeek Harness плюс слой оверлеев xAI / Grok**, а не ребренд upstream. Без Grok-упаковки берите [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness). Что upstream, а что Grok-слой: [GROK_OVERLAY.md](GROK_OVERLAY.md).
 
 ### Что добавлено для Grok
 

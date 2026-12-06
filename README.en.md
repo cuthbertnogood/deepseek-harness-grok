@@ -12,7 +12,7 @@ DeepSeek Harness is currently in _developer preview_ and is iterating rapidly. *
 
 ## This repository: xAI / Grok integration pack
 
-This public tree ([cuthbertnogood/deepseek-harness-grok](https://github.com/cuthbertnogood/deepseek-harness-grok)) is **DeepSeek Harness plus an xAI / Grok overlay layer** — not a rebrand of upstream. For stock DeepSeek Harness without Grok packaging, use [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness).
+This public tree ([cuthbertnogood/deepseek-harness-grok](https://github.com/cuthbertnogood/deepseek-harness-grok)) is **DeepSeek Harness plus an xAI / Grok overlay layer** — not a rebrand of upstream. For stock DeepSeek Harness without Grok packaging, use [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness). See [GROK_OVERLAY.md](GROK_OVERLAY.md) for what is upstream (~99% of files) vs the small Grok pack.
 
 ### What this tree adds for Grok
 
